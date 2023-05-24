@@ -156,7 +156,7 @@ cd scripts
 **2.5. Payment Service** - main responsibilities: create Policy Account, show Policy Account list, register in payments from bank statement file. \
 This module is taking care of managing policy accounts. Once the policy is created, an account is created in this service with expected money income.  PaymentService also implementation of a scheduled process whereas a CSV file with payments is imported and payments are assigned to policy accounts. This component shows asynchronous communication between services using RabbitMQ and the ability to create background jobs. It also features accessing the database using Dapper.
 
-**2.6. Policy Service** - creates offers, and converts offers to insurance policies. \
+**2.6. Policy Service** - Creates offers, and converts offers to insurance policies. \
 In this service, we demonstrated the usage of the CQRS pattern for better read/write operation isolation. This service demonstrates two ways of communication between services: synchronous REST-based calls to `PricingService` through HTTP Client to get the price, and asynchronous event-based using RabbitMQ to publish information about newly created policies. In this service, we also access RDBMS using NHibernate.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/55f70003-5ceb-45a3-95d3-927dd5a1449a)
@@ -165,12 +165,12 @@ In this service, we demonstrated the usage of the CQRS pattern for better read/w
 This module listens for events from RabbitMQ, converts received DTOs to “read model” and indexes given model in ElasticSearch to provide advanced search capabilities.
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/12029dea-cb43-4fe6-a6ed-5a5ae0507744)
 
-**2.8. Pricing Service** - a service responsible for the calculation of price for a given insurance product based on its parametrization. \
+**2.8. Pricing Service** - A service responsible for the calculation of price for a given insurance product based on its parametrization. \
 For each product, a tariff should be defined. The tariff is a set of rules on the basis of which the price is calculated. DynamicExpresso was used to parse the rules. During the policy purchase process, the `PolicyService` connects with this service to calculate a price. Price is calculated based on the user’s answers to defined questions.
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/0130cf2f-f9ba-468f-8bd7-e38628499a01)
 
 
-**2.9. Product Service** - simple insurance product catalog. \
+**2.9. Product Service** - Simple insurance product catalog. \
 It provides basic information about each insurance product and its parameters that can be customized while creating an offer for a customer.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/e88ac6ec-8de0-4c51-8dd4-8a792c15db74)
