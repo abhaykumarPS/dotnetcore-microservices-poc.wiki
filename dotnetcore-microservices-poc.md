@@ -1,6 +1,6 @@
 ## 1. Quick Setup
 
-ASCLAB .NET Core PoC is a very simplified system for insurance agents to sell various kind of insurance products. Insurance agents will have to log in and system will present them with list of products they can sell. Agents will be able to view products and find a product appropriate for their customers. Then they can create an offer and system will calculate a price based on provided parameters.
+ASCLAB .NET Core PoC is a very simplified system for insurance agents to sell various kinds of insurance products. Insurance agents will have to log in and the system will present them with a list of products they can sell. Agents will be able to view products and find a product appropriate for their customers. Then they can create an offer and the system will calculate a price based on provided parameters.
 
 #### 1. First clone the repository
 ```console
@@ -21,9 +21,9 @@ ASCLAB .NET Core PoC is a very simplified system for insurance agents to sell va
      ./app-run.sh
      ```
 Starting services locally with docker-compose
-To deploy the services locally with docker-compose and Java first we need to run the script files to compile the package. Run the command mentioned below to install the dependencies and deploy the services.
+To deploy the services locally with docker-compose and Java first, we need to run the script files to compile the package. Run the command mentioned below to install the dependencies and deploy the services.
 
-   *  Now check all the images are build by using below mentioned command:-
+   *  Now check all the images are built by using below-mentioned command:-
    
   ```console
      # cd script/
@@ -44,7 +44,7 @@ To deploy the services locally with docker-compose and Java first we need to run
       dotnet-web-vue                                              latest                                     3b689c95574c   23 hours ago    188MB
   ```
  
- * Now check all the containers are running by using below-mentioned command:-
+ * Now check all the containers are running by using the below-mentioned command:-
     
     ```console
     CONTAINER ID   IMAGE                           COMMAND                STATUS        PORTS                                 NAMES                                                                                                                                      
@@ -65,7 +65,7 @@ To deploy the services locally with docker-compose and Java first we need to run
     ```
 
    *  Once the application and infrastructure are started you can open http://localhost:8080/ in your browser and see our welcome page. Once there you 
-      can use Account menu item to log into the system. Valid users and passwords can be found [here] (https://github.com/asc-lab/dotnetcore-croservices- 
+      can use the Account menu item to log into the system. Valid users and passwords can be found [here] (https://github.com/asc-lab/dotnetcore-croservices- 
       poc/blob/master/AuthService/DataAccess/InsuranceAgentsInMemoryDb.cs). You can for example login as admin with password admin.
  
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/b91f7684-44a1-4b42-a634-732188c67c8a)
@@ -76,13 +76,13 @@ For the deployment of microservices, you need to install the below packages and 
    
   * Init databases
 
-  For Windows you can follow the below steps:
+  For Windows, you can follow the below steps:
 
    ```bash
    cd postgres
    "PATH_TO_PSQL.EXE" --host "localhost" --port EXAMPLE_PORT --username "EXAMPLE_USER" --file "createdatabases.sql"
    ```
-  For Linux you can follow the below steps:
+  For Linux, you can follow the below steps:
 
    ```bash
    sudo -i -u postgres
@@ -94,20 +94,20 @@ For the deployment of microservices, you need to install the below packages and 
 * Run Eureka:
     
    The service registry and discovery tool for our project is Eureka. It is included in the project.
-   In order to start it open terminal/command prompt.
+   In order to start it open the terminal/command prompt.
 
 ```bash
 cd eureka-server
 ./gradlew.[bat] bootRun
 ```
    
-This should start Eureka and you should be able to go to http://localhost:8761/ and see Eureka management panel.
+This should start with Eureka and you should be able to go to http://localhost:8761/ and see Eureka's management panel.
 
    * Build
 
-     *  Build all projects from the command line without test:
+     *  Build all projects from the command line without testing:
 
-For windows:-
+For Windows:-
    ```bash
    cd scripts
    build-without-tests.bat
@@ -138,14 +138,14 @@ cd scripts
 
 * Run specific service
 
-   Go to folder with specific service (`PolicyService`, `ProductService` etc) and use `dotnet run` command.
+   Go to a folder with a specific service (`PolicyService`, `ProductService` etc) and use the `dotnet run` command.
 
 ## 2. Features   
 
 
-**2.1. Web** - a VueJS Single Page Application that provides insurance agents ability to select appropriate product for their customers, calculate price, create an offer and conclude the sales process by converting offer to policy. This application also provides search and view functions for policies and offers. Frontend talks to backend services via `agent-portal-gateway`.
+**2.1. Web** - A VueJS Single Page Application that provides insurance agents the ability to select the appropriate products for their customers, calculate price, create an offer, and conclude the sales process by converting the offer to policy. This application also provides search and view functions for policies and offers. Frontend talks to backend services via `agent-portal-gateway`.
 
-**2.2. Agent Portal API Gateway** - An Agent Portal API Gateway is a component in a software architecture that acts as an entry point for agent-related services and APIs in an agent portal system. In case in the future we add a Xamarin mobile app to our system, we will need to build a dedicated API gateway for it. API gateway provides also security barrier and does not allow unauthenticated request to be passed to backend services. Another popular usage of API gateways is content aggregation from multiple services.
+**2.2. Agent Portal API Gateway** - An Agent Portal API Gateway is a component in a software architecture that acts as an entry point for agent-related services and APIs in an agent portal system. In the case in the future, we add a Xamarin mobile app to our system, we will need to build a dedicated API gateway for it. API gateway provides also a security barrier and does not allow unauthenticated requests to be passed to backend services. Another popular usage of API gateways is a content aggregation from multiple services.
 
 **2.3. Auth Service** - In a microservices-based system, an Authentication Service is responsible for handling user authentication and authorization. It provides a centralized mechanism for managing user identities, validating credentials, generating access tokens, and enforcing security policies.
 
@@ -154,10 +154,10 @@ cd scripts
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/8b243769-6903-4b5b-a9e3-2428e70da7ae)
 
 **2.5. Payment Service** - main responsibilities: create Policy Account, show Policy Account list, register in payments from bank statement file. \
-This module is taking care of a managing policy accounts. Once the policy is created, an account is created in this service with expected money income.  PaymentService also has an implementation of a scheduled process where CSV file with payments is imported and payments are assigned to policy accounts. This component shows asynchronous communication between services using RabbitMQ and ability to create background jobs. It also features accessing database using Dapper.
+This module is taking care of managing policy accounts. Once the policy is created, an account is created in this service with expected money income.  PaymentService also implementation of a scheduled process whereas a CSV file with payments is imported and payments are assigned to policy accounts. This component shows asynchronous communication between services using RabbitMQ and the ability to create background jobs. It also features accessing the database using Dapper.
 
-**2.6. Policy Service** - creates offers, converts offers to insurance policies. \
-In this service we demonstrated usage of CQRS pattern for better read/write operation isolation. This service demonstrates two ways of communication between services: synchronous REST based calls to `PricingService` through HTTP Client to get the price, and asynchronous event based using RabbitMQ to publish information about newly created policies. In this service we also access RDBMS using NHibernate.
+**2.6. Policy Service** - creates offers, and converts offers to insurance policies. \
+In this service, we demonstrated the usage of the CQRS pattern for better read/write operation isolation. This service demonstrates two ways of communication between services: synchronous REST-based calls to `PricingService` through HTTP Client to get the price, and asynchronous event-based using RabbitMQ to publish information about newly created policies. In this service, we also access RDBMS using NHibernate.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/55f70003-5ceb-45a3-95d3-927dd5a1449a)
 
@@ -165,8 +165,8 @@ In this service we demonstrated usage of CQRS pattern for better read/write oper
 This module listens for events from RabbitMQ, converts received DTOs to “read model” and indexes given model in ElasticSearch to provide advanced search capabilities.
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/12029dea-cb43-4fe6-a6ed-5a5ae0507744)
 
-**2.8. Pricing Service** - a service responsible for calculation of price for given insurance product based on its parametrization. \
-For each product a tariff should be defined. The tariff is a set of rules on the basis of which the price is calculated. DynamicExpresso was used to parse the rules. During the policy purchase process, the `PolicyService` connects with this service to calculate a price. Price is calculated based on user’s answers for defined questions.
+**2.8. Pricing Service** - a service responsible for the calculation of price for a given insurance product based on its parametrization. \
+For each product, a tariff should be defined. The tariff is a set of rules on the basis of which the price is calculated. DynamicExpresso was used to parse the rules. During the policy purchase process, the `PolicyService` connects with this service to calculate a price. Price is calculated based on the user’s answers to defined questions.
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/0130cf2f-f9ba-468f-8bd7-e38628499a01)
 
 
@@ -178,12 +178,12 @@ It provides basic information about each insurance product and its parameters th
 **2.10. Document Service** - this service uses JS Report to generate pdf certificates.
 
 **2.11. Dashboard Service** - Dashboard that presents sales statistics. \
-Business dashboards that presents our agents sales results. Dashboard service subscribes to events of selling policies and index sales data in ElasticSearch. Then ElasticSearch aggregation framework is used to calculate sales stats like: total sales and number of policies per product per time period, sales per agent in given time period and sales timeline. Sales stats are nicely visualized using ChartJS.
+Business dashboards that present our agent's sales results. Dashboard service subscribes to events of selling policies and indexes sales data in ElasticSearch. Then ElasticSearch aggregation framework is used to calculate sales stats like total sales and a number of policies per product per time period, sales per agent in a given time period, and sales timeline. Sales stats are nicely visualized using ChartJS.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/3fb69055-5f69-4156-a6fd-964b87fa9322)
 
 
-Each business microservice has also **.Api project** (`PaymentService.Api`, `PolicyService.Api` etc.), where we defined commands, events, queries and operations and **.Test project** (`PaymentService.Test`, `PolicyService.Test`) with unit and integration tests.
+Each business microservice has also **.Api project** (`PaymentService.Api`, `PolicyService.Api`, etc.), where we defined commands, events, queries and operations and **.Test project** (`PaymentService.Test`, `PolicyService.Test`) with unit and integration tests.
 
 
 
