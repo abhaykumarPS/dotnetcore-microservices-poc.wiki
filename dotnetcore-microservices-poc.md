@@ -23,7 +23,7 @@ ASCLAB .NET Core PoC is a very simplified system for insurance agents to sell va
 Starting services locally with docker-compose
 To deploy the services locally with docker-compose and Java first, we need to run the script files to compile the package. Run the command mentioned below to install the dependencies and deploy the services.
 
-   *  Now check all the images are built by using below-mentioned command:-
+   *  Now check all the images are built by using the below-mentioned command:-
    
   ```console
      # cd script/
@@ -56,7 +56,7 @@ To deploy the services locally with docker-compose and Java first, we need to ru
     4f51d0beccef   dotnet-payment-service         "dotnet PaymentServi…"    Up    0.0.0.0:5070->5070/tcp, :::5070->5070/tcp  dotnet-payment-service                                                                                                             
     e538aee8b376   dotnet-policy-service          "dotnet PolicyServic…"    Up    0.0.0.0:5050->5050/tcp, :::5050->5050/tcp  dotnet-policy-service                                                                                                         
     a6737232de92   dotnet-chat-service            "dotnet ChatService.…"    Up    0.0.0.0:4099->4099/tcp, :::4099->4099/tcp  dotnet-chat-service                                                                                                        
-    f8bbf3a3ded0   dotnet-auth-service            "dotnet AuthService.…"    Up    0.0.0.0:6060->6060/tcp, :::6060->6060/tcp  dotnet-auth-servic                                                                                                        
+    f8bbf3a3ded0   dotnet-auth-service            "dotnet AuthService.…"    Up    0.0.0.0:6060->6060/tcp, :::6060->6060/tcp  dotnet-auth-service                                                                                                        
     e8bf95cc014b   dotnet-pricing-service         "dotnet PricingServi…"    Up    0.0.0.0:5040->5040/tcp, :::5040->5040/tcp  dotnet-pricing-service                                                                                                         
     8132cfc6b929   rabbitmq:3-management          "docker-entrypoint.s…"    Up    4369/tcp, 5671/tcp, 0.0.0.0:5672->5672/tcp, :::5672->5672/tcp, 
                      15671/tcp, 15691-15692/tcp, 25672/tcp, 0.0.0.0:15672->15672/tcp, :::15672->15672/tcp   rabbit
@@ -175,7 +175,7 @@ It provides basic information about each insurance product and its parameters th
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/e88ac6ec-8de0-4c51-8dd4-8a792c15db74)
 
-**2.10. Document Service** - this service uses JS Report to generate pdf certificates.
+**2.10. Document Service** - This service uses JS Report to generate pdf certificates.
 
 **2.11. Dashboard Service** - Dashboard that presents sales statistics. \
 Business dashboards that present our agent's sales results. Dashboard service subscribes to events of selling policies and indexes sales data in ElasticSearch. Then ElasticSearch aggregation framework is used to calculate sales stats like total sales and a number of policies per product per time period, sales per agent in a given time period, and sales timeline. Sales stats are nicely visualized using ChartJS.
