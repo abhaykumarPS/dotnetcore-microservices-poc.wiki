@@ -7,21 +7,23 @@ ASCLAB .NET Core PoC is a very simplified system for insurance agents to sell va
 # git clone https://github.com/asc-lab/dotnetcore-microservices-poc
 # cd dotnetcore-microservices-poc
 ```
-#### 2. Now deploy the services
-  **2.1 Running with Docker**
+#### 2. Deploy the services
+   **2.1 Running with Docker**
 
-  You must install Docker & Docker Compose before.
-  Scripts have been divided into two parts:
+   You must install Docker & Docker Compose before.
+   Scripts have been divided into two parts:
     *  [infra.yml](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/scripts/infra.yml) runs the necessary infrastructure.
     *  [app.yml](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/scripts/app.yml) is used to run the application.
     You can use scripts to build/run/stop/down all containers.
     To run the whole solution:
-     ```console
+    
+   ```console
      ./infra-run.sh
      ./app-run.sh
-     ```
-Starting services locally with docker-compose
-To deploy the services locally with docker-compose and Java first, we need to run the script files to compile the package. Run the command mentioned below to install the dependencies and deploy the services.
+   ```
+  Starting services locally with docker-compose
+  To deploy the services locally with docker-compose and Java first, we need to run the script files to compile the package. Run the command mentioned 
+  below to install the dependencies and deploy the services.
 
    *  Now check all the images are built by using the below-mentioned command:-
    
@@ -30,6 +32,8 @@ To deploy the services locally with docker-compose and Java first, we need to ru
      # ./infra-run.sh
      # ./app-run.sh
      # docker images
+```
+```output
       REPOSITORY                                                  TAG                                        IMAGE ID       CREATED         SIZE
       dotnet-product-service                                      latest                                     5c11720e4aba   23 hours ago    238MB
       dotnet-pricing-service                                      latest                                     8fa113e0b577   23 hours ago    258MB
@@ -45,8 +49,12 @@ To deploy the services locally with docker-compose and Java first, we need to ru
   ```
  
  * Now check all the containers are running by using the below-mentioned command:-
+
+```console
+docker ps -a
+```
     
-    ```console
+    ```output
     CONTAINER ID   IMAGE                           COMMAND                STATUS        PORTS                                 NAMES                                                                                                                                      
     bb994bc416ff   dotnet-policy-search-service   "dotnet PolicySearch…"    Up    0.0.0.0:5060->5060/tcp, :::5060->5060/tcp dotnet-policy-search-service                                                                                                      
     0f2daee2c213   dotnet-dashboard-service       "dotnet DashboardSer…"    Up    0.0.0.0:5035->5035/tcp, :::5035->5035/tcp dotnet-dashboard-service                                                                                               
@@ -64,86 +72,17 @@ To deploy the services locally with docker-compose and Java first, we need to ru
     3b1d1ccdaaae    postgres                       "docker-entrypoint.s…"    Up    0.0.0.0:5432->5432/tcp, :::5432->5432/tcp    postgres                                                                                                          
     ```
 
-   *  Once the application and infrastructure are started you can open http://localhost:8080/ in your browser and see our welcome page. Once there you 
+
+   *  Once the application and infrastructure are started you can open HTTP:<DNS_of_your_EC2_instance>:8080/ in your browser and see our welcome page. Once there you 
       can use the Account menu item to log into the system. Valid users and passwords can be found [here] (https://github.com/asc-lab/dotnetcore-croservices- 
       poc/blob/master/AuthService/DataAccess/InsuranceAgentsInMemoryDb.cs). You can for example login as admin with password admin.
  
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/b91f7684-44a1-4b42-a634-732188c67c8a)
 
-  **2.2 Manual running**
-
-For the deployment of microservices, you need to install the below packages and dependencies on your machine. Install [PostgreSQL](https://www.postgresql.org/), Install [RabbitMQ](https://www.rabbitmq.com/). Install [Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/install-elasticsearch.html)
-   
-  * Init databases
-
-  For Windows, you can follow the below steps:
-
-   ```bash
-   cd postgres
-   "PATH_TO_PSQL.EXE" --host "localhost" --port EXAMPLE_PORT --username "EXAMPLE_USER" --file "createdatabases.sql"
-   ```
-  For Linux, you can follow the below steps:
-
-   ```bash
-   sudo -i -u postgres
-   psql --host "localhost" --port 5432 --username "postgres" --file "PATH_TO_FILE/createdatabases.sql"
-   ```
-   This script should create `lab_user` user and the following databases: `lab_netmicro_payments`, `lab_netmicro_jobs`, `lab_netmicro_policy` and 
-   `lab_netmicro_pricing`.
-
-* Run Eureka:
-    
-   The service registry and discovery tool for our project is Eureka. It is included in the project.
-   In order to start it open the terminal/command prompt.
-
-```bash
-cd eureka-server
-./gradlew.[bat] bootRun
-```
-   
-This should start with Eureka and you should be able to go to http://localhost:8761/ and see Eureka's management panel.
-
-   * Build
-
-     *  Build all projects from the command line without testing:
-
-For Windows:-
-   ```bash
-   cd scripts
-   build-without-tests.bat
-   ```
-  
-For Linux:-
-
-```bash
-cd scripts
-./build-without-tests.sh
-```
-  
-  * * Build all projects from the command line without test:
- 
-For Windows:-
-
- ```bash
- cd scripts
- build.bat
- ```
-
-For Linux:-
-
-```bash
-cd scripts
-./build.sh
-```
-
-* Run specific service
-
-   Go to a folder with a specific service (`PolicyService`, `ProductService` etc) and use the `dotnet run` command.
-
 ## 2. Features   
 
 
-**2.1. Web** - A VueJS Single Page Application that provides insurance agents the ability to select the appropriate products for their customers, calculate price, create an offer, and conclude the sales process by converting the offer to policy. This application also provides search and view functions for policies and offers. Frontend talks to backend services via `agent-portal-gateway`.
+**2.1. Web** - A VueJS Single Page Application that provides insurance agents the ability to select the appropriate products for their customers, calculate the price, create an offer, and conclude the sales process by converting the offer to policy. This application also provides search and view functions for policies and offers. Frontend talks to backend services via `agent-portal-gateway`.
 
 **2.2. Agent Portal API Gateway** - An Agent Portal API Gateway is a component in a software architecture that acts as an entry point for agent-related services and APIs in an agent portal system. In the case in the future, we add a Xamarin mobile app to our system, we will need to build a dedicated API gateway for it. API gateway provides also a security barrier and does not allow unauthenticated requests to be passed to backend services. Another popular usage of API gateways is a content aggregation from multiple services.
 
@@ -165,19 +104,21 @@ In this service, we demonstrated the usage of the CQRS pattern for better read/w
 
 **2.7. Policy Search Service** - provides insurance policy search. \
 This module listens for events from RabbitMQ, converts received DTOs to “read model” and indexes given model in ElasticSearch to provide advanced search capabilities.
+
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/12029dea-cb43-4fe6-a6ed-5a5ae0507744)
 
-**2.8. Pricing Service** - A service responsible for the calculation of price for a given insurance product based on its parametrization. \
+**2.8. Pricing Service** - A service responsible for the calculation of the price for a given insurance product based on its parametrization. \
 For each product, a tariff should be defined. The tariff is a set of rules on the basis of which the price is calculated. DynamicExpresso was used to parse the rules. During the policy purchase process, the `PolicyService` connects with this service to calculate a price. Price is calculated based on the user’s answers to defined questions.
+
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/0130cf2f-f9ba-468f-8bd7-e38628499a01)
 
 
-**2.9. Product Service** - Simple insurance product catalog. \
-It provides basic information about each insurance product and its parameters that can be customized while creating an offer for a customer.
+**2.9. Product Service** - Simple insurance product catalog.
+It provides basic information about each insurance product and its parameters that can be customized while creating an offer for a customer. 
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/e88ac6ec-8de0-4c51-8dd4-8a792c15db74)
 
-**2.10. Document Service** - This service uses JS Report to generate pdf certificates.
+**2.10. Document Service** - This service uses JS Report to generate pdf certificates. The Document Service handles the storage and retrieval of various types of documents, such as insurance policies, application forms, claims documents, and any other relevant paperwork.
 
 **2.11. Dashboard Service** - Dashboard that presents sales statistics. \
 Business dashboards that present our agent's sales results. Dashboard service subscribes to events of selling policies and indexes sales data in ElasticSearch. Then ElasticSearch aggregation framework is used to calculate sales stats like total sales and a number of policies per product per time period, sales per agent in a given time period, and sales timeline. Sales stats are nicely visualized using ChartJS.
