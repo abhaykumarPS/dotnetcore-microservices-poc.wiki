@@ -2,87 +2,89 @@
 
 ASCLAB .NET Core PoC is a very simplified system for insurance agents to sell various kinds of insurance products. Insurance agents will have to log in and the system will present them with a list of products they can sell. Agents will be able to view products and find a product appropriate for their customers. Then they can create an offer and the system will calculate a price based on provided parameters.
 
-#### 1. First clone the repository
-```console
-# git clone https://github.com/asc-lab/dotnetcore-microservices-poc
-# cd dotnetcore-microservices-poc
+#### 1. First, clone the repository
+```
+ git clone https://github.com/asc-lab/dotnetcore-microservices-poc
+ cd dotnetcore-microservices-poc
 ```
 #### 2. Deploy the services
    **2.1 Running with Docker**
 
    You must install Docker & Docker Compose before.
    Scripts have been divided into two parts:
-    *  [infra.yml](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/scripts/infra.yml) runs the necessary infrastructure.
-    *  [app.yml](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/scripts/app.yml) is used to run the application.
-    You can use scripts to build/run/stop/down all containers.
-    To run the whole solution:
     
-   ```console
-     ./infra-run.sh
-     ./app-run.sh
-   ```
-  Starting services locally with docker-compose
-  To deploy the services locally with docker-compose and Java first, we need to run the script files to compile the package. Run the command mentioned 
+*  [infra.yml](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/scripts/infra.yml) runs the necessary infrastructure.
+
+*  [app.yml](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/scripts/app.yml) is used to run the application.
+    
+You can use scripts to build/run/stop/down all containers.
+To run the whole solution:
+    
+```
+./infra-run.sh
+./app-run.sh
+```
+  Starting services locally with docker-compose:
+
+  To deploy the services locally with docker-compose first, we need to run the script files to compile the package. Run the command mentioned 
   below to install the dependencies and deploy the services.
 
    *  Now check all the images are built by using the below-mentioned command:-
    
-  ```console
-     # cd script/
-     # ./infra-run.sh
-     # ./app-run.sh
-     # docker images
+```
+cd script/
+./infra-run.sh
+./app-run.sh
+docker images
 ```
 ```output
-      REPOSITORY                                                  TAG                                        IMAGE ID       CREATED         SIZE
-      dotnet-product-service                                      latest                                     5c11720e4aba   23 hours ago    238MB
-      dotnet-pricing-service                                      latest                                     8fa113e0b577   23 hours ago    258MB
-      dotnet-agent-portal-gateway                                 latest                                     7440a6862ef5   23 hours ago    222MB
-      dotnet-policy-service                                       latest                                     77b0c6080535   23 hours ago    229MB
-      dotnet-dashboard-service                                    latest                                     d51dbf5b6a80   23 hours ago    225MB
-      dotnet-policy-search-service                                latest                                     b9951fcd6f93   23 hours ago    225MB
-      dotnet-chat-service                                         latest                                     5c7bd688acdc   23 hours ago    220MB
-      dotnet-payment-service                                      latest                                     8999989f9d5c   23 hours ago    271MB
-      eureka-server                                               latest                                     10dd2d20c5d3   23 hours ago    233MB
-      dotnet-auth-service                                         latest                                     fbc85c7f5bee   23 hours ago    219MB
-      dotnet-web-vue                                              latest                                     3b689c95574c   23 hours ago    188MB
+REPOSITORY                                                  TAG                                        IMAGE ID       CREATED         SIZE
+dotnet-product-service                                      latest                                     5c11720e4aba   23 hours ago    238MB
+dotnet-pricing-service                                      latest                                     8fa113e0b577   23 hours ago    258MB
+dotnet-agent-portal-gateway                                 latest                                     7440a6862ef5   23 hours ago    222MB
+dotnet-policy-service                                       latest                                     77b0c6080535   23 hours ago    229MB
+dotnet-dashboard-service                                    latest                                     d51dbf5b6a80   23 hours ago    225MB
+dotnet-policy-search-service                                latest                                     b9951fcd6f93   23 hours ago    225MB
+dotnet-chat-service                                         latest                                     5c7bd688acdc   23 hours ago    220MB
+dotnet-payment-service                                      latest                                     8999989f9d5c   23 hours ago    271MB
+eureka-server                                               latest                                     10dd2d20c5d3   23 hours ago    233MB
+dotnet-auth-service                                         latest                                     fbc85c7f5bee   23 hours ago    219MB
+dotnet-web-vue                                              latest                                     3b689c95574c   23 hours ago    188MB
   ```
  
- * Now check all the containers are running by using the below-mentioned command:-
-
-```console
-docker ps -a
-```
+ * Now check all the containers are running by using `docker ps -a` command:-
     
-    ```output
-    CONTAINER ID   IMAGE                           COMMAND                STATUS        PORTS                                 NAMES                                                                                                                                      
-    bb994bc416ff   dotnet-policy-search-service   "dotnet PolicySearch…"    Up    0.0.0.0:5060->5060/tcp, :::5060->5060/tcp dotnet-policy-search-service                                                                                                      
-    0f2daee2c213   dotnet-dashboard-service       "dotnet DashboardSer…"    Up    0.0.0.0:5035->5035/tcp, :::5035->5035/tcp dotnet-dashboard-service                                                                                               
-    44f416f0adb9   dotnet-agent-portal-gateway    "dotnet AgentPortalA…"    Up    0.0.0.0:8099->8099/tcp, :::8099->8099/tcp  dotnet-agent-portal-gateway                                                                                                           
-    89827e66b2ab   dotnet-product-service         "dotnet ProductServi…"    Up    0.0.0.0:5030->5030/tcp, :::5030->5030/tcp  dotnet-product-service                                                                                                         
-    1280101d53f8   dotnet-web-vue                 "/docker-entrypoint.…"    Up    0.0.0.0:8080->80/tcp, :::8080->80/tcp      dotnet-web-vue                                                                                                           
-    4f51d0beccef   dotnet-payment-service         "dotnet PaymentServi…"    Up    0.0.0.0:5070->5070/tcp, :::5070->5070/tcp  dotnet-payment-service                                                                                                             
-    e538aee8b376   dotnet-policy-service          "dotnet PolicyServic…"    Up    0.0.0.0:5050->5050/tcp, :::5050->5050/tcp  dotnet-policy-service                                                                                                         
-    a6737232de92   dotnet-chat-service            "dotnet ChatService.…"    Up    0.0.0.0:4099->4099/tcp, :::4099->4099/tcp  dotnet-chat-service                                                                                                        
-    f8bbf3a3ded0   dotnet-auth-service            "dotnet AuthService.…"    Up    0.0.0.0:6060->6060/tcp, :::6060->6060/tcp  dotnet-auth-service                                                                                                        
-    e8bf95cc014b   dotnet-pricing-service         "dotnet PricingServi…"    Up    0.0.0.0:5040->5040/tcp, :::5040->5040/tcp  dotnet-pricing-service                                                                                                         
-    8132cfc6b929   rabbitmq:3-management          "docker-entrypoint.s…"    Up    4369/tcp, 5671/tcp, 0.0.0.0:5672->5672/tcp, :::5672->5672/tcp, 
+```
+CONTAINER ID   IMAGE                           COMMAND                STATUS        PORTS                                 NAMES                                                                                                                                      
+bb994bc416ff   dotnet-policy-search-service   "dotnet PolicySearch…"    Up    0.0.0.0:5060->5060/tcp, :::5060->5060/tcp dotnet-policy-search-service                                                                                                      
+0f2daee2c213   dotnet-dashboard-service       "dotnet DashboardSer…"    Up    0.0.0.0:5035->5035/tcp, :::5035->5035/tcp dotnet-dashboard-service                                                                                               
+44f416f0adb9   dotnet-agent-portal-gateway    "dotnet AgentPortalA…"    Up    0.0.0.0:8099->8099/tcp, :::8099->8099/tcp  dotnet-agent-portal-gateway                                                                                                           
+89827e66b2ab   dotnet-product-service         "dotnet ProductServi…"    Up    0.0.0.0:5030->5030/tcp, :::5030->5030/tcp  dotnet-product-service                                                                                                         
+1280101d53f8   dotnet-web-vue                 "/docker-entrypoint.…"    Up    0.0.0.0:8080->80/tcp, :::8080->80/tcp      dotnet-web-vue                                                                                                           
+4f51d0beccef   dotnet-payment-service         "dotnet PaymentServi…"    Up    0.0.0.0:5070->5070/tcp, :::5070->5070/tcp  dotnet-payment-service                                                                                                             
+e538aee8b376   dotnet-policy-service          "dotnet PolicyServic…"    Up    0.0.0.0:5050->5050/tcp, :::5050->5050/tcp  dotnet-policy-service                                                                                                         
+a6737232de92   dotnet-chat-service            "dotnet ChatService.…"    Up    0.0.0.0:4099->4099/tcp, :::4099->4099/tcp  dotnet-chat-service                                                                                                        
+f8bbf3a3ded0   dotnet-auth-service            "dotnet AuthService.…"    Up    0.0.0.0:6060->6060/tcp, :::6060->6060/tcp  dotnet-auth-service                                                                                                        
+e8bf95cc014b   dotnet-pricing-service         "dotnet PricingServi…"    Up    0.0.0.0:5040->5040/tcp, :::5040->5040/tcp  dotnet-pricing-service                                                                                                         
+8132cfc6b929   rabbitmq:3-management          "docker-entrypoint.s…"    Up    4369/tcp, 5671/tcp, 0.0.0.0:5672->5672/tcp, :::5672->5672/tcp, 
                      15671/tcp, 15691-15692/tcp, 25672/tcp, 0.0.0.0:15672->15672/tcp, :::15672->15672/tcp   rabbit
-    d5aa82b1d207   eureka-server                  "java -jar /app/eure…"    Up    0.0.0.0:8761->8761/tcp, :::8761->8761/tcp   eureka-server                                                                                                          
-    3b1d1ccdaaae    postgres                       "docker-entrypoint.s…"    Up    0.0.0.0:5432->5432/tcp, :::5432->5432/tcp    postgres                                                                                                          
-    ```
+d5aa82b1d207   eureka-server                  "java -jar /app/eure…"    Up    0.0.0.0:8761->8761/tcp, :::8761->8761/tcp   eureka-server                                                                                                          
+3b1d1ccdaaae    postgres                       "docker-entrypoint.s…"    Up    0.0.0.0:5432->5432/tcp, :::5432->5432/tcp    postgres                                                                                                          
+```
 
 
    *  Once the application and infrastructure are started you can open HTTP:<DNS_of_your_EC2_instance>:8080/ in your browser and see our welcome page. Once there you 
       can use the Account menu item to log into the system. Valid users and passwords can be found [here] (https://github.com/asc-lab/dotnetcore-croservices- 
       poc/blob/master/AuthService/DataAccess/InsuranceAgentsInMemoryDb.cs). You can for example login as admin with password admin.
- 
-![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/b91f7684-44a1-4b42-a634-732188c67c8a)
+
 
 ## 2. Features   
 
 
 **2.1. Web** - A VueJS Single Page Application that provides insurance agents the ability to select the appropriate products for their customers, calculate the price, create an offer, and conclude the sales process by converting the offer to policy. This application also provides search and view functions for policies and offers. Frontend talks to backend services via `agent-portal-gateway`.
+
+![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/084fde6c-83ae-4009-bd8a-7b5a6226eb6a)
+
 
 **2.2. Agent Portal API Gateway** - An Agent Portal API Gateway is a component in a software architecture that acts as an entry point for agent-related services and APIs in an agent portal system. In the case in the future, we add a Xamarin mobile app to our system, we will need to build a dedicated API gateway for it. API gateway provides also a security barrier and does not allow unauthenticated requests to be passed to backend services. Another popular usage of API gateways is a content aggregation from multiple services.
 
