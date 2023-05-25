@@ -149,6 +149,8 @@ cd scripts
 
 **2.3. Auth Service** - In a microservices-based system, an Authentication Service is responsible for handling user authentication and authorization. It provides a centralized mechanism for managing user identities, validating credentials, generating access tokens, and enforcing security policies.
 
+![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/143238f1-9710-4e14-8c3a-34ee0989e1ff)
+
 **2.4. Chat Service** - Chat Service typically handles the communication and messaging functionality between users or participants in a system. It allows users to send messages, engage in real-time chat, and potentially supports features like group chats, notifications, and presence awareness.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/8b243769-6903-4b5b-a9e3-2428e70da7ae)
