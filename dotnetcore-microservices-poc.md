@@ -183,7 +183,8 @@ Business dashboards that present our agent's sales results. Dashboard service su
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/3fb69055-5f69-4156-a6fd-964b87fa9322)
 
 
-Each business microservice has also **.Api project** (`PaymentService.Api`, `PolicyService.Api`, etc.), where we defined commands, events, queries and operations and **.Test project** (`PaymentService.Test`, `PolicyService.Test`) with unit and integration tests.
+ Each business microservice has also **.Api project** (`PaymentService.Api`, `PolicyService.Api`, etc.), where we defined commands, events, queries and 
+ operations and **.Test project** (`PaymentService.Test`, `PolicyService.Test`) with unit and integration tests.
 
 
 
