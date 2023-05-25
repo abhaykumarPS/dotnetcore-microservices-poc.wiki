@@ -1,4 +1,6 @@
-## 1. Quick Setup
+**`* 
+***
+`**## 1. Quick Setup
 
 ASCLAB .NET Core PoC is a very simplified system for insurance agents to sell various kinds of insurance products. Insurance agents will have to log in and the system will present them with a list of products they can sell. Agents will be able to view products and find a product appropriate for their customers. Then they can create an offer and the system will calculate a price based on provided parameters.
 
