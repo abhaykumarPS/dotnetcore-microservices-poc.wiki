@@ -103,12 +103,12 @@ This module is taking care of managing policy accounts. Once the policy is creat
 **2.6. Policy Service** - Creates offers, and converts offers to insurance policies. \
 In this service, we demonstrated the usage of the CQRS pattern for better read/write operation isolation. This service demonstrates two ways of communication between services: synchronous REST-based calls to `PricingService` through HTTP Client to get the price, and asynchronous event-based using RabbitMQ to publish information about newly created policies. In this service, we also access RDBMS using NHibernate.
 
-![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/55f70003-5ceb-45a3-95d3-927dd5a1449a)
+![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/12029dea-cb43-4fe6-a6ed-5a5ae0507744)
 
 **2.7. Policy Search Service** - provides insurance policy search. \
 This module listens for events from RabbitMQ, converts received DTOs to “read model” and indexes given model in ElasticSearch to provide advanced search capabilities.
 
-![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/12029dea-cb43-4fe6-a6ed-5a5ae0507744)
+![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/55f70003-5ceb-45a3-95d3-927dd5a1449a)
 
 **2.8. Pricing Service** - A service responsible for the calculation of the price for a given insurance product based on its parametrization. \
 For each product, a tariff should be defined. The tariff is a set of rules on the basis of which the price is calculated. DynamicExpresso was used to parse the rules. During the policy purchase process, the `PolicyService` connects with this service to calculate a price. Price is calculated based on the user’s answers to defined questions.
