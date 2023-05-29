@@ -53,7 +53,7 @@ dotnet-auth-service                                         latest              
 dotnet-web-vue                                              latest                                     3b689c95574c   23 hours ago    188MB
   ```
  
- * Now check all the containers are running by using `docker ps -a` command:-
+ * Now check all the containers are running by using the `docker ps -a` command:-
     
 ```
 CONTAINER ID   IMAGE                           COMMAND                STATUS        PORTS                                 NAMES                                                                                                                                      
@@ -106,12 +106,12 @@ In this service, we demonstrated the usage of the CQRS pattern for better read/w
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/12029dea-cb43-4fe6-a6ed-5a5ae0507744)
 
 **2.7. Policy Search Service** - provides insurance policy search. \
-This module listens for events from RabbitMQ, converts received DTOs to “read model” and indexes given model in ElasticSearch to provide advanced search capabilities.
+This module listens for events from RabbitMQ, converts received DTOs to “read model” and indexes the given model in ElasticSearch to provide advanced search capabilities.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/55f70003-5ceb-45a3-95d3-927dd5a1449a)
 
 **2.8. Pricing Service** - A service responsible for the calculation of the price for a given insurance product based on its parametrization. \
-For each product, a tariff should be defined. The tariff is a set of rules on the basis of which the price is calculated. DynamicExpresso was used to parse the rules. During the policy purchase process, the `PolicyService` connects with this service to calculate a price. Price is calculated based on the user’s answers to defined questions.
+For each product, a tariff should be defined. The tariff is a set of rules based on which the price is calculated. DynamicExpresso was used to parse the rules. During the policy purchase process, the `PolicyService` connects with this service to calculate a price. Price is calculated based on the user’s answers to defined questions.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/0130cf2f-f9ba-468f-8bd7-e38628499a01)
 
@@ -124,12 +124,12 @@ It provides basic information about each insurance product and its parameters th
 **2.10. Document Service** - This service uses JS Report to generate pdf certificates. The Document Service handles the storage and retrieval of various types of documents, such as insurance policies, application forms, claims documents, and any other relevant paperwork.
 
 **2.11. Dashboard Service** - Dashboard that presents sales statistics. \
-Business dashboards that present our agent's sales results. Dashboard service subscribes to events of selling policies and indexes sales data in ElasticSearch. Then ElasticSearch aggregation framework is used to calculate sales stats like total sales and a number of policies per product per time period, sales per agent in a given time period, and sales timeline. Sales stats are nicely visualized using ChartJS.
+Business dashboards that present our agent's sales results. Dashboard service subscribes to events of selling policies and indexes sales data in ElasticSearch. Then ElasticSearch aggregation framework is used to calculate sales stats like total sales and the number of policies per product per period, sales per agent in a given period, and sales timeline. Sales stats are nicely visualized using ChartJS.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/3fb69055-5f69-4156-a6fd-964b87fa9322)
 
 
- Each business microservice has also **.Api project** (`PaymentService.Api`, `PolicyService.Api`, etc.), where we defined commands, events, queries and 
+ Each business microservice has also **. Api project** (`PaymentService.Api`, `PolicyService.Api`, etc.), where we defined commands, events, queries and 
  operations and **.Test project** (`PaymentService.Test`, `PolicyService.Test`) with unit and integration tests.
 
 
