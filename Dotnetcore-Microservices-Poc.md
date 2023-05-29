@@ -11,10 +11,9 @@ ASCLAB .NET Core PoC is a very simplified system for insurance agents to sell va
 #### 2. Deploy the services
    **2.1 Running with Docker**
 
-   You must install Docker & Docker Compose before.
-   Scripts have been divided into two parts:
+Install Docker & Docker Compose, it's a must. Scripts have been divided into two parts:   
     
-*  [infra.yml](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/scripts/infra.yml) runs the necessary infrastructure.
+*  [infra.yml](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/scripts/infra.yml) is used to run the necessary infrastructure.
 
 *  [app.yml](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/scripts/app.yml) is used to run the application.
     
@@ -25,12 +24,12 @@ To run the whole solution:
 ./infra-run.sh
 ./app-run.sh
 ```
-  Starting services locally with docker-compose:
+  **Starting services locally with docker-compose:**
 
-  To deploy the services locally with docker-compose first, we need to run the script files to compile the package. Run the command mentioned 
-  below to install the dependencies and deploy the services.
+To deploy the services locally with docker-compose, first we need to run the script files to compile the package. 
+Run the command mentioned below to install the dependencies and deploy the services:
 
-   *  Now check all the images are built by using the below-mentioned command:-
+   *  Now check if all the images are built by using the below mentioned command:
    
 ```
 cd script/
@@ -53,7 +52,7 @@ dotnet-auth-service                                         latest              
 dotnet-web-vue                                              latest                                     3b689c95574c   23 hours ago    188MB
   ```
  
- * Now check all the containers are running by using the `docker ps -a` command:-
+ * Now check if all the containers are running by using the `docker ps -a` command:
     
 ```
 CONTAINER ID   IMAGE                           COMMAND                STATUS        PORTS                                 NAMES                                                                                                                                      
@@ -74,44 +73,51 @@ d5aa82b1d207   eureka-server                  "java -jar /app/eure…"    Up    
 ```
 
 
-   *  Once the application and infrastructure are started you can open HTTP:<DNS_of_your_EC2_instance>:8080/ in your browser and see our welcome page. Once there you 
-      can use the Account menu item to log into the system. Valid users and passwords can be found [here] (https://github.com/asc-lab/dotnetcore-croservices- 
-      poc/blob/master/AuthService/DataAccess/InsuranceAgentsInMemoryDb.cs). You can for example login as admin with password admin.
+   *  Once the application and infrastructure are started you can open HTTP:<DNS_of_your_EC2_instance>:8080/ in your browser and see the welcome page. Once there, you can use the _**Account**_ menu item to log into the system. Valid users and passwords can be found [here] (https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/AuthService/DataAccess/InsuranceAgentsInMemoryDb.cs). For example, You can login as **_admin_** with password _**admin**_.
 
 
 ## 2. Features   
 
 
-**2.1. Web** - A VueJS Single Page Application that provides insurance agents the ability to select the appropriate products for their customers, calculate the price, create an offer, and conclude the sales process by converting the offer to policy. This application also provides search and view functions for policies and offers. Frontend talks to backend services via `agent-portal-gateway`.
+**2.1. Web-**  A VueJS Single Page Application that provides insurance agents the ability to select the appropriate products for their customers, calculate the price, create an offer, and conclude the sales process by converting the offer to policy. This application also provides search and view functions for policies and offers. Frontend talks to backend services via `agent-portal-gateway`.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/084fde6c-83ae-4009-bd8a-7b5a6226eb6a)
 
 
-**2.2. Agent Portal API Gateway** - An Agent Portal API Gateway is a component in a software architecture that acts as an entry point for agent-related services and APIs in an agent portal system. In the case in the future, we add a Xamarin mobile app to our system, we will need to build a dedicated API gateway for it. API gateway provides also a security barrier and does not allow unauthenticated requests to be passed to backend services. Another popular usage of API gateways is a content aggregation from multiple services.
+**2.2. Agent Portal API Gateway** - In an agent portal system, an **Agent Portal API Gateway** is a component 
+for a software architecture that acts as an entry point for agent-related services and APIs.
+In this case, in future we add a Xamarin mobile app to our system.
+It will be required to build a dedicated **API gateway** for it. **API gateway** also provides 
+a security barrier and does not allow unauthenticated requests to be passed to 
+backend services. Another popular use of **API gateway** is a content aggregation 
+from multiple services.
 
-**2.3. Auth Service** - In a microservices-based system, an Authentication Service is responsible for handling user authentication and authorization. It provides a centralized mechanism for managing user identities, validating credentials, generating access tokens, and enforcing security policies.
+**2.3. Auth Service** - In a microservices-based system, an **Authentication Service** is responsible for handling user authentication and authorization. It provides a centralized mechanism for managing user identities, validating credentials, generating access tokens, and enforcing security policies.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/143238f1-9710-4e14-8c3a-34ee0989e1ff)
 
-**2.4. Chat Service** - Chat Service typically handles the communication and messaging functionality between users or participants in a system. It allows users to send messages, engage in real-time chat, and potentially supports features like group chats, notifications, and presence awareness.
+**2.4. Chat Service** - Chat Service typically handles the communication and messaging functionality between users or participants in a system. It allows users to send messages, engage in real-time chat and potentially supports features like group chats, notifications and presence awareness.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/8b243769-6903-4b5b-a9e3-2428e70da7ae)
 
-**2.5. Payment Service** - main responsibilities: create Policy Account, show Policy Account list, register in payments from bank statement file. \
-This module is taking care of managing policy accounts. Once the policy is created, an account is created in this service with expected money income.  PaymentService also implementation of a scheduled process whereas a CSV file with payments is imported and payments are assigned to policy accounts. This component shows asynchronous communication between services using RabbitMQ and the ability to create background jobs. It also features accessing the database using Dapper.
+**2.5. Payment Service** - This module is taking care of managing policy accounts. Once the policy is created, 
+an account is created in this service with expected income. PaymentService is also 
+an implementation of a scheduled process whereas a CSV file with payments is imported and 
+payments are assigned to policy accounts. This component shows asynchronous communication
+between services using RabbitMQ and the ability to create background jobs. 
+It also features accessing the database using Dapper.
 
-**2.6. Policy Service** - Creates offers, and converts offers to insurance policies. \
-In this service, we demonstrated the usage of the CQRS pattern for better read/write operation isolation. This service demonstrates two ways of communication between services: synchronous REST-based calls to `PricingService` through HTTP Client to get the price, and asynchronous event-based using RabbitMQ to publish information about newly created policies. In this service, we also access RDBMS using NHibernate.
+**2.6. Policy Service** - Policy Service creates offers and converts offers to insurance policies.
+In this service, we demonstrated the usage of the CQRS pattern for better read/write operation isolation. This service demonstrates two ways of This service demonstrates two ways of communication between services: synchronous REST-based calls to PricingService through HTTP Client to get the price and asynchronous event-based using RabbitMQ to publish information about newly created policies. In this service, we also access RDBMS using NHibernate.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/12029dea-cb43-4fe6-a6ed-5a5ae0507744)
 
-**2.7. Policy Search Service** - provides insurance policy search. \
-This module listens for events from RabbitMQ, converts received DTOs to “read model” and indexes the given model in ElasticSearch to provide advanced search capabilities.
+**2.7. Policy Search Service** - This service provides insurance policy search. This module listens for events from RabbitMQ, converts received DTOs(Data transfer objects) to “read model” and indexes the given model in ElasticSearch to provide advanced search capabilities.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/55f70003-5ceb-45a3-95d3-927dd5a1449a)
 
-**2.8. Pricing Service** - A service responsible for the calculation of the price for a given insurance product based on its parametrization. \
-For each product, a tariff should be defined. The tariff is a set of rules based on which the price is calculated. DynamicExpresso was used to parse the rules. During the policy purchase process, the `PolicyService` connects with this service to calculate a price. Price is calculated based on the user’s answers to defined questions.
+**2.8. Pricing Service** - This service is responsible for the calculation of the price 
+for a given insurance product based on its parametrization. For each product, a tariff should be defined. The tariff is a set of rules based on which the price is calculated. **DynamicExpresso** was used to parse the rules. During the policy purchase process, the `PolicyService` connects with this service to calculate a price. Price is calculated based on the user’s answers to defined questions.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/0130cf2f-f9ba-468f-8bd7-e38628499a01)
 
@@ -121,15 +127,14 @@ It provides basic information about each insurance product and its parameters th
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/e88ac6ec-8de0-4c51-8dd4-8a792c15db74)
 
-**2.10. Document Service** - This service uses JS Report to generate pdf certificates. The Document Service handles the storage and retrieval of various types of documents, such as insurance policies, application forms, claims documents, and any other relevant paperwork.
+**2.10. Document Service** - This service is used to generate pdf certificates with the help of JS Report. The Document Service handles the storage and retrieval of various types of documents such as insurance policies, application forms, claims documents and any other relevant paperwork.
 
-**2.11. Dashboard Service** - Dashboard that presents sales statistics. \
-Business dashboards that present our agent's sales results. Dashboard service subscribes to events of selling policies and indexes sales data in ElasticSearch. Then ElasticSearch aggregation framework is used to calculate sales stats like total sales and the number of policies per product per period, sales per agent in a given period, and sales timeline. Sales stats are nicely visualized using ChartJS.
+**2.11. Dashboard Service** - Dashboard service provides dashboard that presents sales statistics. Business dashboards present our agent's sales results. Dashboard service subscribes to events of selling policies and indexes sales data in ElasticSearch. Then ElasticSearch aggregation framework is used to calculate sales stats like total sales and the number of policies per product per period, sales per agent in a given period and sales timeline. Sales stats are visualized using ChartJS.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/3fb69055-5f69-4156-a6fd-964b87fa9322)
 
 
- Each business microservice has also **. Api project** (`PaymentService.Api`, `PolicyService.Api`, etc.), where we defined commands, events, queries and 
+ Each business microservice also have **. Api project** (`PaymentService.Api`, `PolicyService.Api`, etc.), where we defined commands, events, queries & 
  operations and **.Test project** (`PaymentService.Test`, `PolicyService.Test`) with unit and integration tests.
 
 
