@@ -22,6 +22,7 @@ You can use scripts to build/run/stop/down all containers.
 To run the whole solution:
     
 ```
+cd script/
 ./infra-run.sh
 ./app-run.sh
 ```
