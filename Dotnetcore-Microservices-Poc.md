@@ -9,9 +9,10 @@ ASCLAB .NET Core PoC is a very simplified system for insurance agents to sell va
  cd dotnetcore-microservices-poc
 ```
 #### 2. Deploy the services
-   **2.1 Running with Docker**
+   **2.1 Running with Docker & Docker-compose**
 
-Install Docker & Docker Compose, it's a must. Scripts have been divided into two parts:   
+To deploy the services locally with docker-compose, first we need to run the script files to compile the package. 
+Run the command mentioned below to install the dependencies and deploy the services. Install Docker & Docker Compose, it's a must. Scripts have been divided into two parts:   
     
 *  [infra.yml](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/scripts/infra.yml) is used to run the necessary infrastructure.
 
@@ -24,17 +25,10 @@ To run the whole solution:
 ./infra-run.sh
 ./app-run.sh
 ```
-  **Starting services locally with docker-compose:**
 
-To deploy the services locally with docker-compose, first we need to run the script files to compile the package. 
-Run the command mentioned below to install the dependencies and deploy the services:
-
-   *  Now check if all the images are built by using the below mentioned command:
+   *  Now check if all the images are built by using the below-mentioned command:
    
 ```
-cd script/
-./infra-run.sh
-./app-run.sh
 docker images
 ```
 ```output
@@ -77,7 +71,6 @@ d5aa82b1d207   eureka-server                  "java -jar /app/eure…"    Up    
 
 
 ## 2. Features   
-
 
 **2.1. Web-**  A VueJS Single Page Application that provides insurance agents the ability to select the appropriate products for their customers, calculate the price, create an offer, and conclude the sales process by converting the offer to policy. This application also provides search and view functions for policies and offers. Frontend talks to backend services via `agent-portal-gateway`.
 
