@@ -9,7 +9,8 @@ ASCLAB .NET Core PoC is a very simplified system for insurance agents to sell va
  cd dotnetcore-microservices-poc
 ```
 #### 2. Deploy the services
-   **2.1 Running with Docker & Docker-compose**
+  
+**Running with Docker-compose**
 
 To deploy the services locally with docker-compose first, we need to run the script files to compile the package. 
 Run the command mentioned below to install the dependencies and deploy the services. Install Docker & Docker Compose, it's a must. Scripts have been divided into two parts:   
