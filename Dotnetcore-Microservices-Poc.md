@@ -101,7 +101,7 @@ between services using RabbitMQ and the ability to create background jobs. 
 It also features accessing the database using Dapper.
 
 **2.6. Policy Service** - Policy Service creates offers and converts offers to insurance policies.
-In this service, we demonstrated the usage of the CQRS pattern for better read/write operation isolation. This service demonstrates two ways of This service demonstrates two ways of communication between services: synchronous REST-based calls to PricingService through HTTP Client to get the price and asynchronous event-based using RabbitMQ to publish information about newly created policies. In this service, we also access RDBMS using NHibernate.
+In this service, we demonstrated the usage of the CQRS pattern for better read/write operation isolation. This service demonstrates two ways of communication between services: synchronous REST-based calls to PricingService through HTTP Client to get the price and asynchronous event-based using RabbitMQ to publish information about newly created policies. In this service, we also access RDBMS using NHibernate.
 
 ![image](https://github.com/abhaykumarPS/dotnetcore-microservices-poc/assets/92078754/12029dea-cb43-4fe6-a6ed-5a5ae0507744)
 
