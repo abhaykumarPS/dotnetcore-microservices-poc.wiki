@@ -69,7 +69,7 @@ d5aa82b1d207   eureka-server                  "java -jar /app/eure…"    Up    
 ```
 
 
-   *  Once the application and infrastructure are started you can open HTTP:<DNS_of_your_EC2_instance>:8080/ in your browser and see the welcome page. Once there, you can use the _**Account**_ menu item to log into the system. Valid users and passwords can be found [here] (https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/AuthService/DataAccess/InsuranceAgentsInMemoryDb.cs). For example, You can login as **_admin_** with password _**admin**_.
+   *  Once the application and infrastructure are started you can open HTTP:<DNS_of_your_EC2_instance>:8080/ in your browser and see the welcome page. Once there, you can use the _**Account**_ menu item to log into the system. Valid users and passwords can be found [here](https://github.com/asc-lab/dotnetcore-microservices-poc/blob/master/AuthService/DataAccess/InsuranceAgentsInMemoryDb.cs). For example, You can login as **_admin_** with password _**admin**_.
 
 
 ## 2. Features   
